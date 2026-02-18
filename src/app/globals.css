@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+
+html, body {
+    overflow-x: hidden;
+  width: 100%;
+  font-family: 'Tajawal', sans-serif;
+  /* font-size: var(--font-size-base);
+  font-weight: var(--font-weight-base);
+  line-height: var(--line-height-base); */
+}
+
+
+
+
+.nav {
+    position: fixed;
+    background-color: white;
+    top: 0;
+    left: 0;
+    right: 0;
+ display: flex ;
+    transition: all 0.3 ease-in-out;    
+    justify-content: space-around;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+/* border: 2px solid red; */
+    height: 5rem;
+    box-shadow: 0 0 40px 0   grey ;
+    
+}
+
+.nav .logo {
+    height: 8rem;
+        padding: 1rem;
+
+}
+.nav .logo img {
+    height:100%;
+    width:100%;
+}
+
+.nav .links ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+.nav .links ul li {
+    padding: 15px 15px;
+    border-radius: 10px;
+
+}
+.active {
+    background-color:var(--color-primary);   
+    color: white; 
+  font-weight: bold;
+
+
+}
+
+/* mobile nave  */
+.respon-nav-li {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+}
+
+
+/* hero */
+.doctor-img {
+    background-image: url(../../public/images/hero/doctor.webp);
+
+}
+
+
+
+
+/* table animate  */
+
+@keyframes slideFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slideFadeIn {
+  animation: slideFadeIn 1s ease-out forwards;
+}
+
+
+/* تخصيص الاسكرول بالطول باللون الأحمر */
+::-webkit-scrollbar {
+  width: 8px; /* عرض الاسكرول */
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1; /* خلفية المسار */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ED1C24; /* الأحمر */
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b71c1c; /* أغمق عند الهوفر */
+}
+
+

@@ -1,0 +1,283 @@
+/* Card - حجم أصغر قليلاً */
+.card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 1px solid #f1f5f9;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 20px -8px rgba(37, 99, 235, 0.12);
+}
+
+/* الصورة - أصغر */
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 70%; /* 7:4 Aspect Ratio - أقل ارتفاعاً */
+  background: #f8fafc;
+  overflow: hidden;
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.card:hover .image {
+  transform: scale(1.04);
+}
+
+/* Badge - أصغر */
+.category {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(0, 0, 0, 0.75);
+  color: white;
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  letter-spacing: 0.3px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* العنوان - أصغر */
+.cardTitle {
+  padding: 14px 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0f172a;
+  text-align: center;
+  margin: 0;
+  background: white;
+  border-top: 1px solid #f1f5f9;
+}
+
+/* Grid - مسافات أقل */
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  flex: 1;
+}
+
+/* السلايدر كونتينر */
+.sliderContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 -5px;
+}
+
+/* أزرار التنقل - أصغر شوية */
+.navButton {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: white;
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
+  font-size: 1.125rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  flex-shrink: 0;
+}
+
+/* النقاط - أصغر */
+.dotsWrapper {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 32px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dotActive {
+  width: 32px;
+  border-radius: 16px;
+  background: #2563eb;
+}
+
+/* الهيدر - أنسب */
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: #475569;
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+/* زر View More - مناسب */
+.viewMoreWrapper {
+  text-align: center;
+  margin-top: 48px;
+}
+
+.viewMoreBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #2563eb;
+  color: white;
+  padding: 12px 36px;
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: 0.938rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 6px 14px -4px rgba(37, 99, 235, 0.25);
+}
+
+.viewMoreBtn:hover {
+  background: #1d4ed8;
+  gap: 14px;
+}
+
+/* ========== MODAL - شغال 100% ========== */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.2s ease;
+  padding: 24px;
+  cursor: pointer;
+}
+
+.modalContent {
+  position: relative;
+  width: 90%;
+  height: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+}
+
+.modalImageWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modalImageWrapper > span {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.modalImage {
+  object-fit: contain !important;
+  width: 100% !important;
+  height: 100% !important;
+  position: relative !important;
+}
+
+/* زر الإغلاق - تعديل الوضعية */
+.modalClose {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0f172a;
+  transition: all 0.2s ease;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  border: 1px solid #e2e8f0;
+}
+
+.modalClose:hover {
+  background: #ef4444;
+  color: white;
+  transform: rotate(90deg) scale(1.1);
+  border-color: #ef4444;
+}
+
+/* Responsive Modal */
+@media (max-width: 768px) {
+  .modal {
+    padding: 16px;
+  }
+  
+  .modalContent {
+    width: 95%;
+    height: 85%;
+  }
+  
+  .modalClose {
+    top: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    font-size: 1.375rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .modalContent {
+    width: 100%;
+    height: 80%;
+  }
+  
+  .modalClose {
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    font-size: 1.25rem;
+  }
+}
